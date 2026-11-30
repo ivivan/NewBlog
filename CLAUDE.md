@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Personal site for Ivan (ivivan.com), being restructured from a Hexo/Decap blog into a static Astro "AI + investing research" portfolio. **Status: local development only, not yet deployed.** The currently live site on GitHub Pages is still the old one; much of the content here is mock data used to design the layout.
+Personal site for Ivan (ivivan.com), rebuilt from a Hexo/Decap blog into a static Astro "AI + investing research" portfolio. **Status: live.** The restructure was merged to `main` (PR #1) and deployed to GitHub Pages on 2026-11-27. The only mock data left is the portfolio JSON behind the hidden Investing page.
 
 ## Commands
 
@@ -39,18 +39,18 @@ Direction: "research notebook at night" (from an unslop pass, 2026-11-25). Token
 
 - Pages: Home, Projects, Investing, Research, About. Static-first: no backend, DB or login.
 - Investing page shows only privacy-filtered data: normalized index (base 100), risk metrics, coarse allocation. Never put account balances, broker names, tickers/exact weights, trade dates/prices, or raw exports in this repo. Real data should be produced by a separate private pipeline that exports de-identified JSON into `public/data/`.
-- Project case studies should be de-identified (problem / approach / outcome / explainability & governance / stack). Existing projects: `cgtflow` (live as CGTDesk, www.cgtdesk.com), `fraud-risk-scoring` (FengShun AI graph anti-fraud demo, from the local `fengshun-antifraud` project), `research-assistant-agent` (draft). Research notes: none yet (the two demo notes were removed 2026-11-27; the research page and home column show an empty state). The hidden `_investing.astro` still links to the removed `why-time-weighted-return` note.
+- Project case studies should be de-identified (problem / approach / outcome / explainability & governance / stack). Existing projects: `cgtflow` (live as CGTDesk, www.cgtdesk.com), `fraud-risk-scoring` (FengShun AI graph anti-fraud demo, from the local `fengshun-antifraud` project), `research-assistant-agent` (draft). Research notes (all dated 2026-11-27): a five-part options series `options-01-volatility` … `options-05-glossary` (category `investing`), plus `roc-auc-vs-pr-auc` and `low-fpr-and-pr-operating-points` (category `risk-fraud`). The `ai-systems` and `essays` categories are still empty. The hidden `_investing.astro` still links to the removed `why-time-weighted-return` note.
 - Tone: research notes, not investment advice; avoid hype and short-term return bragging.
 
 ## Legacy content
 
 - `legacy-content/blog/` – ~621 old Hexo posts kept as a backup (tracked in git). Shown only in the hidden **风的抽屉** at `/drawer/` (2026-11-27): `src/utils/legacy.ts` reads them with `import.meta.glob` and renders with `marked` (not the site's markdown pipeline, so `$` never becomes math), strips `<font>`, inline styles and embeds, upgrades image links to https, and skips Astro template samples (they have `pubDate`) and the `转载收集` category (other people's articles; `EXCLUDED_CATEGORIES`). Drawer pages are `noindex`, not in nav or RSS; the only entrance is a line on the 404 page. Old WordPress-hosted images are gone (HTTP 410), so a script swaps failed images for "（图片已随风而去）". Don't edit the legacy files unless asked.
-- The git working tree shows the old Astro blog layer deleted (`src/content/posts`, `src/layouts`, `BlogPost`, `posts` pages, `getPosts.ts`, Decap CMS `public/admin`, `netlify.toml`) – the restructure removes it. These deletions are intentional and uncommitted.
+- The old Astro blog layer (`src/content/posts`, `src/layouts`, `BlogPost`, `posts` pages, `getPosts.ts`, Decap CMS `public/admin`, `netlify.toml`) was removed in the restructure commit.
 - `README.md` was rewritten for the new site (2026-11-27); the old Decap/Hexo docs in `docs/` were removed. Old Hexo addresses (`/YYYY/MM/DD/slug/`) now land on `src/pages/404.astro`.
 
 ## Deployment
 
-`.github/workflows/deploy.yml`: on push to `main`, `npm ci && npm run build`, then publish `dist/` to GitHub Pages (Node 24; Astro 7 needs >= 22.23). Pushing to `main` therefore **replaces the live site** – don't push the restructure until it is ready.
+`.github/workflows/deploy.yml`: on push to `main`, `npm ci && npm run build`, then publish `dist/` to GitHub Pages (Node 24; Astro 7 needs >= 22.23). Every push to `main` therefore **updates the live site** – work on a branch and merge via PR.
 
 ## Notes
 

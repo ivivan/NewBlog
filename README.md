@@ -50,4 +50,4 @@ draft: false              # true 时不发布
 
 ## 旧博客
 
-旧的 Hexo 文章备份在 `legacy-content/blog/`，不参与构建，也不在网站上显示。
+旧的 Hexo 文章备份在 `legacy-content/blog/`（约 620 篇），在隐藏页面“风的抽屉”（`/drawer/`）中展示：不出现在导航和 RSS 中，不被搜索引擎收录，唯一入口是 404 页面上的一行链接。`转载收集` 分类的文章不显示。
