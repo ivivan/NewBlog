@@ -5,7 +5,7 @@ export const siteConfig = {
   features: {
     investing: false,
   },
-  title: "Ivan · AI 与投资研究",
+  title: "Ivan · 且听风吟",
   description: "用 AI、数据与可复现研究，记录我对风险、投资和真实世界决策问题的探索。",
   social: {
     github: "https://github.com/ivivan",
