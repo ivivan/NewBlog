@@ -1,5 +1,5 @@
 ---
-title: "Vibetrader：诚实的小型估值工具"
+title: "Vibetrader：关注的股票，到底值多少钱？"
 summary: "把对一只股票的“感觉”写成可检查、可修订的估值文件：熊市、基准、牛市三个情景，概率来自事件树，算术全部由 Python 完成，每次修改都要先写理由，并用现金流检验找出过于乐观的假设。"
 stack: ["Python", "pandas", "Streamlit", "SEC EDGAR", "Claude Code"]
 order: 3
