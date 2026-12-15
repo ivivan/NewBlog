@@ -2,7 +2,7 @@
 title: "研究助理 Agent"
 summary: "一个用于检索研究笔记、财报摘要与投资 thesis 的小型 RAG/agent 系统。"
 stack: ["Python", "LLM", "RAG", "Vector DB"]
-order: 3
+order: 4
 draft: true
 ---
 
