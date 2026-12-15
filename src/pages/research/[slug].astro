@@ -18,7 +18,7 @@ const { Content } = await render(note);
 const category = categoryOf(note.data.category);
 ---
 
-<BaseLayout title={note.data.title} description={note.data.description}>
+<BaseLayout title={note.data.title} description={note.data.description} image={`/og/research/${note.id}.png`}>
   <article class="mx-auto max-w-[46rem] px-6 pt-16">
     <a href="/research/" class="text-[13px] text-ink-3 transition-colors duration-150 hover:text-ink">← 研究笔记</a>
     <h1 class="mt-6 text-[32px] leading-[1.3]">{note.data.title}</h1>

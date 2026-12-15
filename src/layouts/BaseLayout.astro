@@ -10,11 +10,16 @@ interface Props {
   description?: string;
   /** Keep this page out of search engines (e.g. the hidden drawer of old posts). */
   noindex?: boolean;
+  /** Social card path (Open Graph / X), e.g. "/og/research/<slug>.png". Defaults to the site card. */
+  image?: string;
 }
 
-const { title, description = siteConfig.description, noindex = false } = Astro.props;
+const { title, description = siteConfig.description, noindex = false, image } = Astro.props;
 const pageTitle = title ? `${title} · ${siteConfig.name}` : siteConfig.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Notes and projects pass their own card and count as articles; everything else uses the site card.
+const imageUrl = new URL(image ?? "/og/site.png", Astro.site);
+const ogType = image ? "article" : "website";
 ---
 
 <!doctype html>
@@ -32,6 +37,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteConfig.title} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
     <GoogleAnalytics />
     <script is:inline>
       // Theme bootstrap: stored choice, default light. Runs before paint.
